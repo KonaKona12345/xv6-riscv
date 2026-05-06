@@ -72,8 +72,10 @@ kalloc(void)
 
   acquire(&kmem.lock);
   r = kmem.freelist;
-  if(r)
+  if(r){
     kmem.freelist = r->next;
+    printf("[MEM] alloc page at 0x%p\n", r);
+}
   release(&kmem.lock);
 
   if(r)

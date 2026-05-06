@@ -82,6 +82,7 @@ sys_read(void)
 uint64
 sys_write(void)
 {
+  printf("[KERNEL] sys_write invoked, pid=%d\n", myproc()->pid);
   struct file *f;
   int n;
   uint64 p;

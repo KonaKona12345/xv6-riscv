@@ -446,11 +446,13 @@ scheduler(void)
         // before jumping back to us.
         p->state = RUNNING;
         c->proc = p;
+	printf("[SCHED] switch to pid=%d\n", p->pid);
         swtch(&c->context, &p->context);
 
         // Process is done running for now.
         // It should have changed its p->state before coming back.
-        c->proc = 0;
+        printf("[SCHED] switch out of pid=%d\n", c->proc->pid);
+	c->proc = 0;
         found = 1;
       }
       release(&p->lock);
